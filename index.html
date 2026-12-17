@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1020">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Empire Builder">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="manifest.json">
+  <title>Empire Builder</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div>
+        <div class="eyebrow">TYCOON SIMULATOR</div>
+        <h1>EMPIRE BUILDER</h1>
+      </div>
+      <div class="day-pill">
+        <span>DAY</span>
+        <strong id="day">1</strong>
+      </div>
+    </header>
+
+    <section id="setup" class="setup panel">
+      <div class="setup-glow"></div>
+      <p class="eyebrow">YOUR STORY STARTS HERE</p>
+      <h2>Choose your empire.</h2>
+      <p class="muted">Build your name from the ground up. Your first choice shapes your journey.</p>
+      <div class="choice-grid">
+        <button class="choice-card clean-choice" data-start="clean">
+          <span class="choice-icon">🏙️</span>
+          <h3>Clean Empire</h3>
+          <p>Build legitimate businesses, grow your reputation, and become a business powerhouse.</p>
+          <strong>$5,000 clean cash</strong>
+          <span class="choice-action">START EMPIRE ↗</span>
+        </button>
+        <button class="choice-card underground-choice" data-start="underground">
+          <span class="choice-icon">🌒</span>
+          <h3>Underground Empire</h3>
+          <p>Build a high-risk empire, manage your crew, and balance opportunity with heat.</p>
+          <strong>$5,000 underground cash</strong>
+          <span class="choice-action">START EMPIRE ↗</span>
+        </button>
+      </div>
+    </section>
+
+    <main id="game" class="hidden">
+      <section class="hero panel">
+        <div>
+          <p class="eyebrow" id="empireLabel">YOUR EMPIRE</p>
+          <h2 id="empireName">Empire</h2>
+          <p class="muted" id="empireDescription">Build your future.</p>
+        </div>
+        <div class="level-box">
+          <span>LEVEL</span>
+          <strong id="level">1</strong>
+          <div class="xp-track"><div id="xpFill"></div></div>
+          <small id="xpText">0 / 100 XP</small>
+        </div>
+      </section>
+
+      <section class="stats-grid">
+        <article class="stat-card featured">
+          <span>NET WORTH</span>
+          <strong id="netWorth">$5,000</strong>
+          <small>Cash + bank + business value</small>
+        </article>
+        <article class="stat-card">
+          <span>CLEAN CASH</span>
+          <strong id="cleanCash">$5,000</strong>
+        </article>
+        <article class="stat-card">
+          <span>UNDERGROUND CASH</span>
+          <strong id="dirtyCash">$0</strong>
+        </article>
+        <article class="stat-card">
+          <span>BANK BALANCE</span>
+          <strong id="bankBalance">$0</strong>
+        </article>
+        <article class="stat-card">
+          <span>BUSINESSES</span>
+          <strong id="businessCount">0</strong>
+        </article>
+        <article class="stat-card">
+          <span>LIFETIME PROFIT</span>
+          <strong id="lifetimeProfit">$0</strong>
+        </article>
+      </section>
+
+      <nav class="bottom-nav">
+        <button class="nav-btn active" data-tab="dashboard">⌂<span>Home</span></button>
+        <button class="nav-btn" data-tab="businesses">▦<span>Businesses</span></button>
+        <button class="nav-btn" data-tab="underground">◈<span>Underground</span></button>
+        <button class="nav-btn" data-tab="bank">▤<span>Bank</span></button>
+        <button class="nav-btn" data-tab="empire">✦<span>Empire</span></button>
+      </nav>
+
+      <section id="tab-dashboard" class="tab-content">
+        <div class="section-heading">
+          <div><p class="eyebrow">YOUR OVERVIEW</p><h2>Command center</h2></div>
+          <button class="primary-btn" id="advanceDay">Advance day <span>→</span></button>
+        </div>
+
+        <div class="dashboard-grid">
+          <article class="panel">
+            <div class="panel-heading"><h3>Daily performance</h3><span class="live-dot">LIVE</span></div>
+            <div class="performance-number" id="dailyProfit">$0</div>
+            <p class="muted">Estimated operating profit today</p>
+            <div class="finance-row"><span>Revenue</span><strong id="dailyRevenue">$0</strong></div>
+            <div class="finance-row"><span>Expenses</span><strong id="dailyExpenses">$0</strong></div>
+            <div class="finance-row"><span>Profit</span><strong id="dailyNet">$0</strong></div>
+          </article>
+          <article class="panel">
+            <div class="panel-heading"><h3>Empire standing</h3></div>
+            <div class="standing-row"><span>Reputation</span><strong id="reputation">0</strong></div>
+            <div class="progress-track"><div id="repFill"></div></div>
+            <div class="standing-row"><span>Experience</span><strong id="xpValue">0 XP</strong></div>
+            <div class="standing-row"><span>Owned businesses</span><strong id="ownedCount">0</strong></div>
+            <div class="standing-row"><span>Employees</span><strong id="employeeCount">0</strong></div>
+          </article>
+        </div>
+
+        <article class="panel">
+          <div class="panel-heading"><h3>Your businesses</h3><button class="text-btn" data-goto="businesses">View all →</button></div>
+          <div id="dashboardBusinesses" class="mini-list"></div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-heading"><h3>Daily report</h3><span class="muted">Recent activity</span></div>
+          <div id="activity" class="activity-list"></div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-heading"><h3>Opportunities</h3><span class="muted">Unexpected events</span></div>
+          <div id="opportunity" class="opportunity-box">
+            <p>Advance the day to discover new opportunities.</p>
+          </div>
+        </article>
+      </section>
+
+      <section id="tab-businesses" class="tab-content hidden">
+        <div class="section-heading">
+          <div><p class="eyebrow">BUILD YOUR PORTFOLIO</p><h2>Businesses</h2></div>
+          <span class="counter-pill" id="businessCounter">0 owned</span>
+        </div>
+        <div class="filter-row">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="owned">Owned</button>
+          <button class="filter-btn" data-filter="available">Available</button>
+        </div>
+        <div id="businessMarket" class="card-grid"></div>
+      </section>
+
+      <section id="tab-underground" class="tab-content hidden">
+        <div class="section-heading">
+          <div><p class="eyebrow">HIGH RISK, HIGH REWARD</p><h2>Underground</h2></div>
+          <span class="counter-pill" id="undergroundStatus">Locked</span>
+        </div>
+        <div id="undergroundLocked" class="panel locked-panel">
+          <div class="lock-icon">🔒</div>
+          <h3>Underground access locked</h3>
+          <p id="unlockMessage" class="muted">Keep building your empire to unlock this section.</p>
+          <div class="progress-track"><div id="unlockFill"></div></div>
+          <strong id="unlockProgress">0 / 3 businesses</strong>
+        </div>
+        <div id="undergroundContent" class="hidden">
+          <div class="risk-grid">
+            <article class="meter-card">
+              <div class="meter-heading"><span>🔥 Heat</span><strong id="heatValue">0%</strong></div>
+              <div class="meter-track"><div id="heatFill" class="heat-fill"></div></div>
+              <small>Higher heat means greater game risk.</small>
+            </article>
+            <article class="meter-card">
+              <div class="meter-heading"><span>🧠 Crew stress</span><strong id="stressValue">0%</strong></div>
+              <div class="meter-track"><div id="stressFill" class="stress-fill"></div></div>
+              <small>Rest your crew to help them recover.</small>
+            </article>
+          </div>
+
+          <article class="panel">
+            <div class="panel-heading"><h3>Underground businesses</h3><span class="muted">Portfolio</span></div>
+            <div id="undergroundMarket" class="card-grid"></div>
+          </article>
+
+          <article class="panel">
+            <div class="panel-heading"><h3>Your crew</h3><button class="primary-btn small-btn" id="hireCrew">Hire crew · $800</button></div>
+            <p class="muted">Crew members have different experience, morale, and daily wages.</p>
+            <div id="crewList" class="crew-list"></div>
+            <button class="secondary-btn" id="restCrew">Rest crew · $150</button>
+          </article>
+
+          <article class="panel">
+            <div class="panel-heading"><h3>Mission board</h3><span class="counter-pill">Progressive</span></div>
+            <p class="muted">Choose a mission tier. Outcomes depend on abstract crew stats, preparation, and chance.</p>
+            <div class="mission-tabs">
+              <button class="mission-tab active" data-missions="small">Small missions</button>
+              <button class="mission-tab" data-missions="big">Big missions</button>
+            </div>
+            <div id="missionBoard" class="mission-grid"></div>
+          </article>
+          <article class="panel">
+            <div class="panel-heading"><h3>Mission history</h3></div>
+            <div id="missionHistory" class="activity-list"></div>
+          </article>
+        </div>
+      </section>
+
+      <section id="tab-bank" class="tab-content hidden">
+        <div class="section-heading"><div><p class="eyebrow">MANAGE YOUR MONEY</p><h2>Banking</h2></div></div>
+        <article class="panel">
+          <h3>Choose your bank</h3>
+          <div id="bankChoices" class="bank-grid"></div>
+          <div class="finance-row"><span>Selected bank</span><strong id="selectedBank">None</strong></div>
+          <div class="finance-row"><span>Bank balance</span><strong id="bankDisplay">$0</strong></div>
+        </article>
+        <article class="panel">
+          <h3>Account actions</h3>
+          <label for="bankAmount">Amount</label>
+          <input id="bankAmount" type="number" min="1" placeholder="Enter amount">
+          <div class="button-row">
+            <button class="primary-btn" id="deposit">Deposit</button>
+            <button class="secondary-btn" id="withdraw">Withdraw</button>
+          </div>
+          <p class="muted" id="bankMessage">Select a bank to get started.</p>
+        </article>
+      </section>
+
+      <section id="tab-empire" class="tab-content hidden">
+        <div class="section-heading"><div><p class="eyebrow">THE BIG PICTURE</p><h2>Your empire</h2></div></div>
+        <div class="stats-grid">
+          <article class="stat-card"><span>LEVEL</span><strong id="empireLevel">1</strong></article>
+          <article class="stat-card"><span>REPUTATION</span><strong id="empireRep">0</strong></article>
+          <article class="stat-card"><span>ACHIEVEMENTS</span><strong id="achievementCount">0</strong></article>
+          <article class="stat-card"><span>TOTAL DAYS</span><strong id="empireDays">1</strong></article>
+        </div>
+        <article class="panel">
+          <div class="panel-heading"><h3>Progression</h3><span id="progressLabel" class="muted">Level 1</span></div>
+          <div class="progress-track"><div id="empireXpFill"></div></div>
+          <p id="empireXpText" class="muted">0 / 100 XP</p>
+        </article>
+        <article class="panel">
+          <div class="panel-heading"><h3>Achievements</h3></div>
+          <div id="achievements" class="achievement-grid"></div>
+        </article>
+        <article class="panel">
+          <div class="panel-heading"><h3>Empire upgrades</h3></div>
+          <div id="upgrades" class="upgrade-list"></div>
+        </article>
+        <article class="panel">
+          <div class="panel-heading"><h3>Financial history</h3></div>
+          <div id="financialHistory" class="activity-list"></div>
+        </article>
+        <article class="panel">
+          <div class="panel-heading"><h3>Save management</h3></div>
+          <p class="muted">Your progress saves automatically on this device.</p>
+          <button class="danger-btn" id="resetGame">Reset Empire</button>
+        </article>
+      </section>
+    </main>
+    <footer id="footer" class="hidden">EMPIRE BUILDER V3 <span>·</span> YOUR EMPIRE IN PROGRESS</footer>
+  </div>
+  <script src="script.js"></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./service-worker.js").catch(console.error);
+      });
+    }
+  </script>
+</body>
+</html>
